@@ -39,7 +39,6 @@ label{display:block;font-weight:700;margin-bottom:8px}
 .pw button{border:0;background:none;color:var(--navy);padding:0 16px;font-weight:700;cursor:pointer;font-size:16px}
 .go{width:100%;margin-top:14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:20px;padding:14px;cursor:pointer}
 .go:hover{background:var(--deep)}.go:disabled{opacity:.7;cursor:wait}
-.lab0{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:2px solid var(--line);color:var(--green);text-decoration:none;font-weight:700;line-height:1.4}
 .lab0 small{display:block;color:var(--mut);font-weight:400;font-size:16px}.lab0:hover b{text-decoration:underline}
 /* หน้าเอกสาร */
 #box{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
@@ -88,7 +87,6 @@ label{display:block;font-weight:700;margin-bottom:8px}
   <div class="ttl"><p>AI สำหรับบุคลากรสุขภาพ · คลาส Basic</p><h1>เมื่อคนไข้มี AI<br>อยู่ในกระเป๋า</h1><p class="sub">เริ่มจากศูนย์ จนมีผู้ช่วย AI ตัวแรกของตัวเอง</p><p class="by">ดร.ภก. วิรุณ เวชศิริ (อ.หมี)</p></div><div class="bear" role="img" aria-label="อ.หมี"></div></section>
  <section class="door"><p class="say" id="msg" role="status">ใส่รหัสที่ได้ในห้องเรียน แล้วเข้ามาเลยครับ</p>
   <form id="f"><label for="pw">รหัสผ่าน</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="eye" aria-pressed="false">แสดง</button></div><button class="go" id="go">เข้าห้องเรียน</button></form>
-  <a class="lab0" href="lab.html"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4m-4 4h4m-4 4h4m-4 4h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></g></svg><span><b>ทำแบบฝึกหัด 21 การ์ด</b><small>เปิดได้เลย ไม่ต้องใช้รหัส</small></span></a>
  </section>
 </main>
 <div id="box" hidden>
@@ -98,9 +96,10 @@ label{display:block;font-weight:700;margin-bottom:8px}
 </div>
 <noscript>หน้านี้ต้องเปิดใช้ JavaScript</noscript>
 <script>
+(()=>{
 const L=/*LOCK*/null,IC={doc:`<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>`,sheet:`<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M3 9h18M3 15h18M9 9v12m6-12v12"/></g></svg>`,dl:`<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg>`};
 const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const S={get(){try{return JSON.parse(sessionStorage.getItem('abc-m'))}catch(e){return null}},set(v){sessionStorage.setItem('abc-m',JSON.stringify(v))},del(){sessionStorage.removeItem('abc-m')}};
+const S={get(){try{return JSON.parse(sessionStorage.getItem('abc-'+L.salt))}catch(e){return null}},set(v){sessionStorage.setItem('abc-'+L.salt,JSON.stringify(v))},del(){sessionStorage.removeItem('abc-'+L.salt)}};
 const HELLO=$('msg').textContent,talk=(t,no)=>{$('msg').textContent=t;$('msg').classList.toggle('no',!!no)};
 async function unlock(pw){
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
@@ -129,12 +128,15 @@ $('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('go').textC
   if(!m){talk(err,1);$('pw').select();return}
   $('pw').value='';talk(HELLO);S.set(m);route();scrollTo(0,0)};
 $('out').onclick=()=>{S.del();$('box').hidden=true;$('lock').hidden=false;$('list').textContent='';history.replaceState(null,'',location.pathname);$('pw').focus()};
-async function route(){const m=S.get();if(!m||!m.tiles)return;
-  const f=new URLSearchParams(location.search).get('f'),it=f&&m.tiles.find(x=>x.id===f&&x.file);
+async function route(){const m=S.get(),f=new URLSearchParams(location.search).get('f');if(!m||!m.tiles){if(f==='lab')talk('ใส่รหัสก่อนนะครับ แล้วจะพาไปที่แบบฝึกหัดทันที');return}
+  const it=f&&m.tiles.find(x=>x.id===f&&x.file);
   show(m);if(!it)return;$('st').textContent='กำลังเปิด '+it.title;
-  try{const h=new TextDecoder().decode(await open1(it));document.open();document.write(h);document.close()}
+  try{const h=new TextDecoder().decode(await open1(it)).replace(/href="https:\/\/wirunw\.github\.io\/ai-basic-class\/(lab\.html[^"]*)" target="_blank" rel="noopener"/g,'href="$1" target="_blank" rel="opener"');
+    document.open();document.write(h);document.close();
+    if(it.id==='lab'&&/^#[a-z]+\d*$/.test(location.hash)){let n=0;const t=setInterval(()=>{const e=document.getElementById(location.hash.slice(1));if(e||++n>100){clearInterval(t);if(e)document.fonts.ready.then(()=>e.scrollIntoView())}},100)}}
   catch(x){$('st').textContent='เปิดไฟล์ไม่สำเร็จ ลองตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่'}}
 document.body.classList.add('on');route();
+})();
 </script>
 </body>
 </html>

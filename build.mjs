@@ -8,7 +8,7 @@ const H='Handout_Basic_เมื่อคนไข้มี_AI_อยู่ใ�
 // [id, ไฟล์ต้นฉบับ, ชื่อ, คำอธิบาย, ชนิด, หน้าตาการ์ด]
 const slides=['slides',G+'สไลด์_Basic_เมื่อคนไข้มี_AI.html','สไลด์ประกอบคลาส','68 หน้า เปิดดูในเบราว์เซอร์','text/html',{look:'',big:'เมื่อคนไข้มี AI|อยู่ในกระเป๋า'}];
 const tslides=['tslides',G+'สไลด์_Basic_ฉบับผู้สอน_มีบทพูด.html','สไลด์ฉบับวิทยากร','70 หน้า มีบทพูดและเฉลย','text/html',{look:'n',big:'ฉบับวิทยากร|กด N ดูบทพูด'}];
-const lab={id:'lab',href:'lab.html',look:'g',title:'แบบฝึกหัด 21 การ์ด',desc:'เลือกเงื่อนไข คัดลอก แล้วไปวางใน AI'};
+const lab=['lab',G+'lab.html','แบบฝึกหัด 21 การ์ด','เลือกเงื่อนไข คัดลอก แล้วไปวางใน AI','text/html',{look:'g'}];
 const practice=['ไฟล์ฝึกในห้อง (ข้อมูลสมมติ)',[
  ['f1',D+'01_บันทึกประชุม_OPD_สมมติ.docx','01 บันทึกประชุม OPD','Word',W],
  ['f2',D+'02_แนวทางจัดการข้อร้องเรียน_สมมติ.docx','02 แนวทางจัดการข้อร้องเรียน','Word',W],
@@ -24,11 +24,11 @@ const one=async([id,path,title,desc,mime,x={}])=>{
  const raw=rnd(32),k=await C.importKey('raw',raw,'AES-GCM',false,['encrypt']),[iv,ct]=await enc(k,rd(new URL(path.split('/').map(encodeURIComponent).join('/'),src))),file=Buffer.from(rnd(8)).toString('hex')+'.enc';
  wr(new URL('files/'+file,here),Buffer.concat([iv,ct]));return{id,title,desc,mime,name:path.split('/').pop(),file,key:b64(raw),...x}};
 const pack=async([title,its])=>({title,items:await Promise.all(its.map(one))});
-const [s1,t1,pr,td]=await Promise.all([one(slides),one(tslides),pack(practice),pack(tdocs)]),salt=rnd(16),iter=1000000;
+const [s1,t1,l1,pr,td]=await Promise.all([one(slides),one(tslides),one(lab),pack(practice),pack(tdocs)]),salt=rnd(16),iter=1000000;
 const slot=async(pw,m)=>{const b=await C.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),k=await C.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},b,{name:'AES-GCM',length:256},false,['encrypt']),[iv,ct]=await enc(k,new TextEncoder().encode(JSON.stringify(m)));return{iv:b64(iv),ct:b64(ct)}};
 const lock={salt:b64(salt),iter,slots:[
- await slot(sp,{role:'ผู้เรียน',hello:'ยินดีต้อนรับครับ เริ่มจากสไลด์ก่อน แล้วค่อยลงมือทำแบบฝึกหัด',tiles:[s1,lab],groups:[pr]}),
- await slot(tp,{role:'วิทยากร',hello:'พร้อมสอนแล้วครับ ฉบับวิทยากรอยู่การ์ดแรก',tiles:[t1,s1,lab],groups:[td,pr]})]};
+ await slot(sp,{role:'ผู้เรียน',hello:'ยินดีต้อนรับครับ เริ่มจากสไลด์ก่อน แล้วค่อยลงมือทำแบบฝึกหัด',tiles:[s1,l1],groups:[pr]}),
+ await slot(tp,{role:'วิทยากร',hello:'พร้อมสอนแล้วครับ ฉบับวิทยากรอยู่การ์ดแรก',tiles:[t1,s1,l1],groups:[td,pr]})]};
 const tpl=rd(new URL('template.html',here),'utf8');if(!tpl.includes('/*LOCK*/null'))throw Error('template');
 wr(new URL('index.html',here),tpl.replace('/*LOCK*/null',()=>JSON.stringify(lock)));
 console.log('files',readdirSync(new URL('files/',here)).length);
