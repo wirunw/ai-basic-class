@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>คลาส Basic · เมื่อคนไข้มี AI อยู่ในกระเป๋า</title>
+<style>
+:root{--red:#C8102E;--deep:#8B0000;--gold:#F4CD00;--navy:#1D2D5F;--paper:#FDF8EE;--ink:#2C2C2C;--mute:#5f5f5f;--line:#e4dccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI",Tahoma,sans-serif}
+header{background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;border-bottom:4px solid var(--gold);padding:36px 20px 28px}
+.w{max-width:720px;margin:0 auto}
+header p{margin:0}h1{margin:4px 0 6px;font-size:30px;line-height:1.35;text-wrap:balance}
+main{padding:28px 20px 48px}
+label{display:block;font-weight:700;color:var(--navy);margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border:1.5px solid #8b8b8b;border-radius:8px;background:#fff;color:var(--ink)}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:11px 22px;border:1.5px solid var(--navy);background:var(--navy);color:#fff}
+button.q{background:transparent;color:var(--navy);padding:6px 14px}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--navy)}
+#msg,#st{min-height:1.7em;margin:10px 0 0}#msg{color:var(--red)}
+.hint{color:var(--mute);font-size:15px;margin:18px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{color:var(--navy);font-size:20px;margin:26px 0 6px}.top h2{margin:0}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}
+li button,li a{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;border-radius:0;padding:13px 4px;color:var(--ink);font-weight:400;text-decoration:none}
+li button:hover,li a:hover{background:#f6eedb}
+li b{display:block;color:var(--navy)}li small{color:var(--mute);font-size:15px}
+li i{font-style:normal;font-weight:700;color:var(--red);white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w"><p>คลาส Basic · 25 ธันวาคม 2569</p><h1>เมื่อคนไข้มี AI อยู่ในกระเป๋า</h1><p>ดร.ภก.วิรุณ เวชศิริ</p></div></header>
+<main class="w">
+<form id="lock"><label for="pw">รหัสผ่าน</label><div class="row"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="go">เปิดเอกสาร</button></div><p id="msg" role="alert"></p><p class="hint">ใส่รหัสที่ได้รับในห้องเรียน ถ้าเปิดลิงก์นี้จากใน LINE แล้วดาวน์โหลดไม่ได้ ให้เปิดด้วย Safari หรือ Chrome แทน</p></form>
+<section id="box" hidden><div class="top"><h2 id="who"></h2><button class="q" id="out">ออก</button></div><p id="st" role="status"></p><div id="list"></div></section>
+<noscript>หน้านี้ต้องเปิดใช้ JavaScript</noscript>
+</main>
+<script>
+const L=/*LOCK*/null;
+const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const S={get(){try{return JSON.parse(sessionStorage.getItem('abc-m'))}catch(e){return null}},set(v){sessionStorage.setItem('abc-m',JSON.stringify(v))},del(){sessionStorage.removeItem('abc-m')}};
+async function unlock(pw){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const d=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(L.salt),iterations:L.iter},k,{name:'AES-GCM',length:256},false,['decrypt']);
+  for(const s of L.slots){try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(s.iv)},d,b64(s.ct))))}catch(e){}}
+  return null}
+async function open1(it){
+  const r=await fetch('files/'+it.file);if(!r.ok)throw Error(r.status);
+  const b=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',b64(it.key),'AES-GCM',false,['decrypt']);
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}
+function show(m){
+  $('lock').hidden=true;$('box').hidden=false;$('who').textContent=m.role;$('list').textContent='';$('st').textContent='';
+  for(const g of m.groups){const h=document.createElement('h2');h.textContent=g.title;const u=document.createElement('ul');
+    for(const it of g.items){const li=document.createElement('li'),v=it.kind==='view',e=document.createElement(v?'a':'button');
+      const s=document.createElement('span'),b=document.createElement('b'),t=document.createElement('small'),i=document.createElement('i');
+      b.textContent=it.title;t.textContent=it.desc;i.textContent=v?'เปิดดู':'ดาวน์โหลด';s.append(b,t);e.append(s,i);
+      if(v)e.href='?f='+it.id;else e.onclick=()=>save(it,e);li.append(e);u.append(li)}
+    $('list').append(h,u)}}
+async function save(it,e){e.disabled=true;$('st').textContent='กำลังเตรียมไฟล์ '+it.title;
+  try{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([await open1(it)],{type:it.mime}));a.href=url;a.download=it.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('st').textContent='ส่งไฟล์ '+it.name+' ให้เบราว์เซอร์แล้ว'}
+  catch(x){$('st').textContent='เปิดไฟล์ไม่สำเร็จ ลองตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง'}e.disabled=false}
+$('lock').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';$('go').disabled=true;$('go').textContent='กำลังเปิด';
+  let m=null,err='รหัสผ่านไม่ถูกต้อง ลองใส่อีกครั้ง';
+  try{m=await unlock($('pw').value.trim())}catch(x){err='เบราว์เซอร์นี้เปิดไม่ได้ ลองใช้ Safari หรือ Chrome รุ่นล่าสุด'}
+  $('go').disabled=false;$('go').textContent='เปิดเอกสาร';
+  if(!m){$('msg').textContent=err;$('pw').select();return}
+  $('pw').value='';S.set(m);route()};
+$('out').onclick=()=>{S.del();$('box').hidden=true;$('lock').hidden=false;$('list').textContent='';history.replaceState(null,'',location.pathname);$('pw').focus()};
+async function route(){const m=S.get();if(!m)return;
+  const f=new URLSearchParams(location.search).get('f'),it=f&&m.groups.flatMap(g=>g.items).find(x=>x.id===f&&x.kind==='view');
+  show(m);if(!it)return;$('st').textContent='กำลังเปิด '+it.title;
+  try{const h=new TextDecoder().decode(await open1(it));document.open();document.write(h);document.close()}
+  catch(x){$('st').textContent='เปิดไฟล์ไม่สำเร็จ ลองตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่'}}
+route();
+</script>
+</body>
+</html>
