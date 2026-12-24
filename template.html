@@ -146,7 +146,7 @@ $('out').onclick=()=>{S.del();$('box').hidden=true;$('lock').hidden=false;$('lis
 async function route(){const m=S.get(),f=new URLSearchParams(location.search).get('f');if(!m||!m.tiles){if(f==='lab')talk('ใส่รหัสก่อนนะครับ แล้วจะพาไปที่แบบฝึกหัดทันที');return}
   const it=f&&[...m.tiles,...m.groups.flatMap(g=>g.items)].find(x=>x.id===f&&x.file&&(x.view||m.tiles.includes(x)));
   show(m);if(!it)return;$('st').textContent='กำลังเปิด '+it.title;
-  try{if(it.view){await read(it);return}
+  try{if(it.view&&it.view!=='html'){await read(it);return}
     const h=new TextDecoder().decode(await open1(it)).replace(/href="https:\/\/wirunw\.github\.io\/ai-basic-class\/(lab\.html[^"]*)" target="_blank" rel="noopener"/g,'href="$1" target="_blank" rel="opener"');
     document.open();document.write(h);document.close();
     if(it.id==='lab'&&/^#[a-z]+\d*$/.test(location.hash)){let n=0;const t=setInterval(()=>{const e=document.getElementById(location.hash.slice(1));if(e||++n>100){clearInterval(t);if(e)document.fonts.ready.then(()=>e.scrollIntoView())}},100)}}
