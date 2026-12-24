@@ -4,45 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>คลาส Basic · เมื่อคนไข้มี AI อยู่ในกระเป๋า</title>
+<meta name="theme-color" content="#C8102E">
+<title>เมื่อคนไข้มี AI อยู่ในกระเป๋า · คลาส Basic</title>
+<link rel="icon" href="assets/emb.webp">
+<link rel="preload" as="image" href="assets/bear.webp">
+<link rel="stylesheet" href="assets/ci.css">
 <style>
-:root{--red:#C8102E;--deep:#8B0000;--gold:#F4CD00;--navy:#1D2D5F;--paper:#FDF8EE;--ink:#2C2C2C;--mute:#5f5f5f;--line:#e4dccb}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI",Tahoma,sans-serif}
-header{background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;border-bottom:4px solid var(--gold);padding:36px 20px 28px}
-.w{max-width:720px;margin:0 auto}
-header p{margin:0}h1{margin:4px 0 6px;font-size:30px;line-height:1.35;text-wrap:balance}
-main{padding:28px 20px 48px}
-label{display:block;font-weight:700;color:var(--navy);margin-bottom:8px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border:1.5px solid #8b8b8b;border-radius:8px;background:#fff;color:var(--ink)}
-button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:11px 22px;border:1.5px solid var(--navy);background:var(--navy);color:#fff}
-button.q{background:transparent;color:var(--navy);padding:6px 14px}
-button:disabled{opacity:.6;cursor:wait}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--navy)}
-#msg,#st{min-height:1.7em;margin:10px 0 0}#msg{color:var(--red)}
-.hint{color:var(--mute);font-size:15px;margin:18px 0 0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h2{color:var(--navy);font-size:20px;margin:26px 0 6px}.top h2{margin:0}
-ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}
-li button,li a{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;border-radius:0;padding:13px 4px;color:var(--ink);font-weight:400;text-decoration:none}
-li button:hover,li a:hover{background:#f6eedb}
-li b{display:block;color:var(--navy)}li small{color:var(--mute);font-size:15px}
-li i{font-style:normal;font-weight:700;color:var(--red);white-space:nowrap}
-[hidden]{display:none!important}
+:root{--red:#C8102E;--deep:#8B0000;--gold:#F4CD00;--green:#006838;--navy:#1D2D5F;--par:#FDF8EE;--ink:#2C2C2C;--mut:#5d6068;--line:#e3dccb}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--par);color:var(--ink);font:18px/1.6 Sarabun,"Noto Sans Thai",Tahoma,sans-serif}
+h1,h2,h3,p{margin:0}button,input{font:inherit}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+/* ล็อกอิน: ปกสไลด์ + อ.หมีชวนคุย */
+#lock{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(400px,1fr)}
+.cover{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--red),var(--deep));padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;border-right:6px solid var(--gold)}
+.lg{align-self:flex-start;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--gold);border-radius:12px;padding:7px 18px 7px 9px;color:var(--navy);font-weight:800;font-size:19px;line-height:1.25}
+.lg i{flex:none;width:52px;height:52px;background:url(assets/emb.webp) center/contain no-repeat}.lg small{display:block;font-size:15px;font-weight:700}
+.ttl{margin-top:clamp(28px,8vh,84px);position:relative;z-index:1}
+.ttl p:first-child{color:var(--gold);font-weight:700;font-size:20px}
+.ttl h1{font-size:clamp(40px,5vw,72px);line-height:1.3;font-weight:800;margin:8px 0 14px}
+.ttl h1::after{content:"";display:block;width:150px;height:6px;background:var(--gold);margin-top:14px}
+.ttl p,.say{text-wrap:balance}.ttl .sub{font-size:21px;line-height:1.5;max-width:19em}
+.ttl .by{margin-top:16px;font-size:18px}
+.cover .bear{position:absolute;right:2%;bottom:-14px;width:min(41%,390px);aspect-ratio:3/4;background:url(assets/bear.webp) center bottom/contain no-repeat}
+.door{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,64px);max-width:560px;width:100%;margin:0 auto}
+.say{position:relative;background:#fff;border:3px solid var(--navy);border-radius:18px;padding:14px 20px;font-weight:700;font-size:21px;line-height:1.4;color:var(--navy);margin-bottom:34px}
+.say::before{content:"";position:absolute;left:-19px;top:50%;margin-top:-12px;border:12px solid transparent;border-left:0;border-right:17px solid var(--navy)}
+.say.no{border-color:var(--red);color:var(--deep);background:#FCE7EA}.say.no::before{border-right-color:var(--red)}
+label{display:block;font-weight:700;margin-bottom:8px}
+.pw{display:flex;background:#fff;border:2px solid #8f8a7e;border-radius:12px;overflow:hidden}
+.pw:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px #F4CD00}
+.pw input{flex:1;border:0;outline:0;background:none;padding:14px 16px;color:var(--ink);font-size:20px}
+.pw button{border:0;background:none;color:var(--navy);padding:0 16px;font-weight:700;cursor:pointer;font-size:16px}
+.go{width:100%;margin-top:14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:20px;padding:14px;cursor:pointer}
+.go:hover{background:var(--deep)}.go:disabled{opacity:.7;cursor:wait}
+.lab0{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:2px solid var(--line);color:var(--green);text-decoration:none;font-weight:700;line-height:1.4}
+.lab0 small{display:block;color:var(--mut);font-weight:400;font-size:16px}.lab0:hover b{text-decoration:underline}
+/* หน้าเอกสาร */
+#box{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.in2{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:30px 20px 52px}
+.role{flex:none;border:2px solid var(--gold);color:var(--gold);border-radius:99px;padding:3px 14px;font-weight:700;font-size:16px}
+.hi{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.hi .bear{flex:none;width:98px;height:130px;background:url(assets/bear.webp) center/contain no-repeat}
+.hi .say{margin:0}
+#st{margin:0 0 14px;font-weight:700;color:var(--green)}#st:empty{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.tile{--c:var(--red);display:flex;flex-direction:column;background:#fff;border:3px solid var(--c);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none}
+.tile.g{--c:var(--green)}.tile.n{--c:var(--navy)}
+.tile:hover .ac{background:var(--gold);color:var(--ink)}
+.pic{height:188px;background:var(--c);color:#fff;position:relative;overflow:hidden;border-bottom:5px solid var(--gold);display:flex;align-items:center;padding:20px 24px}
+.pic strong{font-size:30px;line-height:1.35;font-weight:800;position:relative;z-index:1}.pic .bear{position:absolute;right:14px;bottom:-34px;width:150px;height:202px;background:url(assets/bear.webp) center bottom/contain no-repeat}
+.tile:not(.g):not(.n) .pic{background:linear-gradient(135deg,var(--red),var(--deep))}
+.tile{container-type:inline-size}@container(max-width:400px){.pic strong{font-size:25px}.pic .bear{width:112px;height:150px;right:8px;bottom:-16px}}
+.cards{display:flex;gap:12px}.cards span{width:74px;height:94px;border-radius:12px;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:800;font-size:27px}.cards span:nth-child(2){background:var(--gold);color:var(--ink)}
+.bd{padding:18px 22px 20px;display:flex;align-items:center;gap:16px;flex:1}.bd div{flex:1}.bd h3{font-size:23px;line-height:1.35;font-weight:800;color:var(--c)}.bd p{color:var(--mut);font-size:17px;line-height:1.45}
+.ac{flex:none;border-radius:99px;background:var(--c);color:#fff;font-weight:700;font-size:17px;padding:8px 20px}
+.grp{margin-top:38px}.grp h2{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0;background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.rows li+li{border-top:2px solid var(--line)}
+.rows button{width:100%;display:flex;align-items:center;gap:16px;border:0;background:none;color:inherit;text-align:left;padding:13px 18px;cursor:pointer}
+.rows button:hover{background:#FFF6CC}.rows button:focus-visible{outline-offset:-4px}.rows button:disabled{opacity:.6;cursor:wait}
+.rows svg{color:var(--navy)}.rows span{flex:1;line-height:1.4}.rows b{display:block}.rows small{color:var(--mut);font-size:16px}
+.rows i{font-style:normal;flex:none;display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:700;font-size:17px}
+.on #lock .say{animation:pop .4s both}@keyframes pop{from{opacity:0;transform:translateX(-10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:860px){
+ #lock{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .cover{border-right:0;border-bottom:6px solid var(--gold);padding:20px 20px 24px;min-height:300px}
+ .lg{font-size:16px;padding:5px 14px 5px 7px}.lg i{width:40px;height:40px}.lg small{font-size:13px}
+ .ttl{margin-top:22px;max-width:64%}.ttl p:first-child{font-size:16px;line-height:1.4}.ttl h1{font-size:clamp(30px,9vw,46px);margin:4px 0 10px}.ttl h1::after{height:5px;width:96px;margin-top:10px}.ttl .sub{font-size:17px}.ttl .by{font-size:15px;margin-top:8px}
+ .cover .bear{width:min(38%,230px);right:8px;bottom:-8px}
+ .door{justify-content:flex-start;padding:28px 20px 32px}
+ .say{font-size:19px;padding:11px 18px;margin-bottom:22px}
+ #lock .say::before{left:auto;right:62px;top:-17px;margin:0;border:11px solid transparent;border-top:0;border-bottom:15px solid var(--navy)}#lock .say.no::before{border-bottom-color:var(--red)}
+}
+@media(max-width:560px){.role{display:none}.in2{padding-top:20px}.hi{gap:16px}.hi .bear{width:74px;height:100px}.bd{padding:15px 16px}.pic{height:158px}.pic strong{font-size:26px}.rows button{padding:12px 14px;gap:12px}.rows i b{display:none}}
 </style>
 </head>
 <body>
-<header><div class="w"><p>คลาส Basic · 25 ธันวาคม 2569</p><h1>เมื่อคนไข้มี AI อยู่ในกระเป๋า</h1><p>ดร.ภก.วิรุณ เวชศิริ</p></div></header>
-<main class="w">
-<form id="lock"><label for="pw">รหัสผ่าน</label><div class="row"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="go">เปิดเอกสาร</button></div><p id="msg" role="alert"></p><p class="hint">ใส่รหัสที่ได้รับในห้องเรียน ถ้าเปิดลิงก์นี้จากใน LINE แล้วดาวน์โหลดไม่ได้ ให้เปิดด้วย Safari หรือ Chrome แทน</p></form>
-<section id="box" hidden><div class="top"><h2 id="who"></h2><button class="q" id="out">ออก</button></div><p id="st" role="status"></p><div id="list"></div></section>
-<noscript>หน้านี้ต้องเปิดใช้ JavaScript</noscript>
+<main id="lock">
+ <section class="cover"><div class="lg"><i role="img" aria-label="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์"></i><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์</small></span></div>
+  <div class="ttl"><p>AI สำหรับบุคลากรสุขภาพ · คลาส Basic</p><h1>เมื่อคนไข้มี AI<br>อยู่ในกระเป๋า</h1><p class="sub">เริ่มจากศูนย์ จนมีผู้ช่วย AI ตัวแรกของตัวเอง</p><p class="by">ดร.ภก. วิรุณ เวชศิริ (อ.หมี)</p></div><div class="bear" role="img" aria-label="อ.หมี"></div></section>
+ <section class="door"><p class="say" id="msg" role="status">ใส่รหัสที่ได้ในห้องเรียน แล้วเข้ามาเลยครับ</p>
+  <form id="f"><label for="pw">รหัสผ่าน</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="eye" aria-pressed="false">แสดง</button></div><button class="go" id="go">เข้าห้องเรียน</button></form>
+  <a class="lab0" href="lab.html"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4m-4 4h4m-4 4h4m-4 4h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></g></svg><span><b>ทำแบบฝึกหัด 21 การ์ด</b><small>เปิดได้เลย ไม่ต้องใช้รหัส</small></span></a>
+ </section>
 </main>
+<div id="box" hidden>
+ <header class="bar"><div class="in"><span class="em" role="img" aria-label="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์"></span><h1 class="tt">เมื่อคนไข้มี AI อยู่ในกระเป๋า</h1><span class="role" id="who"></span><button id="out">ออก</button></div></header>
+ <main class="in2"><div class="hi"><div class="bear" role="img" aria-label="อ.หมี"></div><p class="say" id="hi"></p></div><p id="st" role="status"></p><div id="list"></div></main>
+ <footer class="foot">คณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์ | pharm.tu.ac.th</footer>
+</div>
+<noscript>หน้านี้ต้องเปิดใช้ JavaScript</noscript>
 <script>
-const L=/*LOCK*/null;
-const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const L=/*LOCK*/null,IC={doc:`<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>`,sheet:`<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M3 9h18M3 15h18M9 9v12m6-12v12"/></g></svg>`,dl:`<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor;flex:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg>`};
+const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const S={get(){try{return JSON.parse(sessionStorage.getItem('abc-m'))}catch(e){return null}},set(v){sessionStorage.setItem('abc-m',JSON.stringify(v))},del(){sessionStorage.removeItem('abc-m')}};
+const HELLO=$('msg').textContent,talk=(t,no)=>{$('msg').textContent=t;$('msg').classList.toggle('no',!!no)};
 async function unlock(pw){
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
   const d=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(L.salt),iterations:L.iter},k,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -52,30 +111,30 @@ async function open1(it){
   const r=await fetch('files/'+it.file);if(!r.ok)throw Error(r.status);
   const b=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',b64(it.key),'AES-GCM',false,['decrypt']);
   return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}
-function show(m){
-  $('lock').hidden=true;$('box').hidden=false;$('who').textContent=m.role;$('list').textContent='';$('st').textContent='';
-  for(const g of m.groups){const h=document.createElement('h2');h.textContent=g.title;const u=document.createElement('ul');
-    for(const it of g.items){const li=document.createElement('li'),v=it.kind==='view',e=document.createElement(v?'a':'button');
-      const s=document.createElement('span'),b=document.createElement('b'),t=document.createElement('small'),i=document.createElement('i');
-      b.textContent=it.title;t.textContent=it.desc;i.textContent=v?'เปิดดู':'ดาวน์โหลด';s.append(b,t);e.append(s,i);
-      if(v)e.href='?f='+it.id;else e.onclick=()=>save(it,e);li.append(e);u.append(li)}
-    $('list').append(h,u)}}
+function tile(it){const a=el('a','tile '+(it.look||''));a.href=it.href||'?f='+it.id;const p=el('div','pic');
+  if(it.look==='g'){const c=el('div','cards');['A1','B2','E5'].forEach(x=>c.append(el('span','',x)));p.append(c)}else{const s=el('strong');it.big.split('|').forEach((x,i)=>{if(i)s.append(el('br'));s.append(x)});p.append(s,el('div','bear'))}
+  const b=el('div','bd'),d=el('div');d.append(el('h3','',it.title),el('p','',it.desc));b.append(d,el('span','ac','เปิด'));a.append(p,b);return a}
+function row(it){const li=el('li'),b=el('button'),s=el('span'),i=el('i');b.innerHTML=it.name.endsWith('.csv')?IC.sheet:IC.doc;s.append(el('b','',it.title),el('small','',it.desc));i.innerHTML=IC.dl;i.prepend(el('b','','ดาวน์โหลด'));b.append(s,i);b.onclick=()=>save(it,b);li.append(b);return li}
+function show(m){$('lock').hidden=true;$('box').hidden=false;$('who').textContent=m.role;$('hi').textContent=m.hello;$('st').textContent='';const l=$('list');l.textContent='';
+  const t=el('div','tiles');m.tiles.forEach(x=>t.append(tile(x)));l.append(t);
+  for(const g of m.groups){const s=el('section','grp'),u=el('ul','rows');s.append(el('h2','',g.title),u);g.items.forEach(x=>u.append(row(x)));l.append(s)}}
 async function save(it,e){e.disabled=true;$('st').textContent='กำลังเตรียมไฟล์ '+it.title;
-  try{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([await open1(it)],{type:it.mime}));a.href=url;a.download=it.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('st').textContent='ส่งไฟล์ '+it.name+' ให้เบราว์เซอร์แล้ว'}
+  try{const a=el('a'),url=URL.createObjectURL(new Blob([await open1(it)],{type:it.mime}));a.href=url;a.download=it.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('st').textContent='ส่งไฟล์ '+it.title+' ให้เบราว์เซอร์แล้ว ถ้าไม่เห็นไฟล์ ให้เปิดเว็บนี้ด้วย Safari หรือ Chrome'}
   catch(x){$('st').textContent='เปิดไฟล์ไม่สำเร็จ ลองตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง'}e.disabled=false}
-$('lock').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';$('go').disabled=true;$('go').textContent='กำลังเปิด';
-  let m=null,err='รหัสผ่านไม่ถูกต้อง ลองใส่อีกครั้ง';
-  try{m=await unlock($('pw').value.trim())}catch(x){err='เบราว์เซอร์นี้เปิดไม่ได้ ลองใช้ Safari หรือ Chrome รุ่นล่าสุด'}
-  $('go').disabled=false;$('go').textContent='เปิดเอกสาร';
-  if(!m){$('msg').textContent=err;$('pw').select();return}
-  $('pw').value='';S.set(m);route()};
+$('eye').onclick=()=>{const p=$('pw'),on=p.type==='password';p.type=on?'text':'password';$('eye').textContent=on?'ซ่อน':'แสดง';$('eye').setAttribute('aria-pressed',on)};
+$('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('go').textContent='กำลังเปิดประตู';
+  let m=null,err='รหัสยังไม่ตรง ลองดูตัวสะกดแล้วใส่อีกครั้งครับ';
+  try{m=await unlock($('pw').value.trim())}catch(x){err='เบราว์เซอร์นี้เปิดไม่ได้ ลองใช้ Safari หรือ Chrome รุ่นล่าสุดครับ'}
+  $('go').disabled=false;$('go').textContent='เข้าห้องเรียน';
+  if(!m){talk(err,1);$('pw').select();return}
+  $('pw').value='';talk(HELLO);S.set(m);route();scrollTo(0,0)};
 $('out').onclick=()=>{S.del();$('box').hidden=true;$('lock').hidden=false;$('list').textContent='';history.replaceState(null,'',location.pathname);$('pw').focus()};
-async function route(){const m=S.get();if(!m)return;
-  const f=new URLSearchParams(location.search).get('f'),it=f&&m.groups.flatMap(g=>g.items).find(x=>x.id===f&&x.kind==='view');
+async function route(){const m=S.get();if(!m||!m.tiles)return;
+  const f=new URLSearchParams(location.search).get('f'),it=f&&m.tiles.find(x=>x.id===f&&x.file);
   show(m);if(!it)return;$('st').textContent='กำลังเปิด '+it.title;
   try{const h=new TextDecoder().decode(await open1(it));document.open();document.write(h);document.close()}
   catch(x){$('st').textContent='เปิดไฟล์ไม่สำเร็จ ลองตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่'}}
-route();
+document.body.classList.add('on');route();
 </script>
 </body>
 </html>
