@@ -13,16 +13,18 @@ const practice=['ไฟล์ฝึกในห้อง (ข้อมูลส�
  ['f1',D+'01_บันทึกประชุม_OPD_สมมติ.docx','01 บันทึกประชุม OPD','Word',W],
  ['f2',D+'02_แนวทางจัดการข้อร้องเรียน_สมมติ.docx','02 แนวทางจัดการข้อร้องเรียน','Word',W],
  ['f3',D+'03_ข้อร้องเรียน_OPD_สมมติ.csv','03 ข้อร้องเรียน OPD','CSV เปิดด้วย Google Sheets หรือ Excel','text/csv']]];
+// เอกสารที่เปิดดูในเว็บได้: view บอกชนิดหน้าอ่าน, alt คือไฟล์อีกรูปแบบสำหรับดาวน์โหลด
+const pdf=(id,path,title,desc)=>[id,path+'.pdf',title,desc,P,{view:'pdf',kind:'PDF',alt:[id+'w',path+'.docx',title,'',W,{kind:'Word'}]}];
 const tdocs=['เอกสารเฉพาะวิทยากร',[
- ['plan',D+'แผนการสอน_คลาส_Basic.docx','แผนการสอน','Word มีเฉลย',W],
- ['cmd',D+'ชุดคำสั่ง_Basic.txt','ชุดคำสั่ง 14 ข้อ','ข้อความสำหรับคัดลอก','text/plain'],
- ['hpdf',H+'.pdf','Handout','PDF',P],['hdoc',H+'.docx','Handout','Word',W],
- ['kpdf',K+'.pdf','คู่มือ AI 4 แพลตฟอร์ม','PDF',P],['kdoc',K+'.docx','คู่มือ AI 4 แพลตฟอร์ม','Word',W]]];
+ pdf('plan',D+'แผนการสอน_คลาส_Basic','แผนการสอน','ลำดับการสอน พร้อมเฉลย'),
+ ['cmd',D+'ชุดคำสั่ง_Basic.txt','ชุดคำสั่ง 14 ข้อ','ข้อความสำหรับคัดลอก','text/plain',{view:'text',kind:'TXT'}],
+ pdf('handout',H,'Handout','เอกสารประกอบการบรรยาย'),
+ pdf('guide',K,'คู่มือ AI 4 แพลตฟอร์ม','Gemini Notebook, Gemini, ChatGPT, Claude')]];
 for(const f of readdirSync(new URL('files/',here)))if(f.endsWith('.enc'))unlinkSync(new URL('files/'+f,here));
 const enc=async(key,data)=>{const iv=rnd(12);return[iv,new Uint8Array(await C.encrypt({name:'AES-GCM',iv},key,data))]};
 const one=async([id,path,title,desc,mime,x={}])=>{
  const raw=rnd(32),k=await C.importKey('raw',raw,'AES-GCM',false,['encrypt']),[iv,ct]=await enc(k,rd(new URL(path.split('/').map(encodeURIComponent).join('/'),src))),file=Buffer.from(rnd(8)).toString('hex')+'.enc';
- wr(new URL('files/'+file,here),Buffer.concat([iv,ct]));return{id,title,desc,mime,name:path.split('/').pop(),file,key:b64(raw),...x}};
+ wr(new URL('files/'+file,here),Buffer.concat([iv,ct]));return{id,title,desc,mime,name:path.split('/').pop(),file,key:b64(raw),...x,...(x.alt?{alt:await one(x.alt)}:{})}};
 const pack=async([title,its])=>({title,items:await Promise.all(its.map(one))});
 const [s1,t1,l1,pr,td]=await Promise.all([one(slides),one(tslides),one(lab),pack(practice),pack(tdocs)]),salt=rnd(16),iter=1000000;
 const slot=async(pw,m)=>{const b=await C.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),k=await C.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},b,{name:'AES-GCM',length:256},false,['encrypt']),[iv,ct]=await enc(k,new TextEncoder().encode(JSON.stringify(m)));return{iv:b64(iv),ct:b64(ct)}};

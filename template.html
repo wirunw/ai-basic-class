@@ -65,6 +65,11 @@ label{display:block;font-weight:700;margin-bottom:8px}
 .rows button{width:100%;display:flex;align-items:center;gap:16px;border:0;background:none;color:inherit;text-align:left;padding:13px 18px;cursor:pointer}
 .rows button:hover{background:#FFF6CC}.rows button:focus-visible{outline-offset:-4px}.rows button:disabled{opacity:.6;cursor:wait}
 .rows svg{color:var(--navy)}.rows span{flex:1;line-height:1.4}.rows b{display:block}.rows small{color:var(--mut);font-size:16px}
+.rows .v{display:flex;align-items:stretch}.rows .v a{flex:1;display:flex;align-items:center;gap:16px;padding:13px 14px 13px 18px;color:inherit;text-decoration:none}.rows .v a:hover{background:#FFF6CC}.rows .v a:hover b{text-decoration:underline}.rows a:focus-visible{outline-offset:-4px}
+.rows .ac{flex:none;background:var(--navy)}.rows .v .dl{width:auto;flex:none;padding:13px 14px;border-left:2px solid var(--line)}
+.rd #box{height:100vh;height:100dvh;min-height:0}.rd .in2{max-width:1200px;padding:14px 20px;display:flex;flex-direction:column;min-height:0}.rd #list{flex:1;display:flex;flex-direction:column;min-height:0}.rd .foot{display:none}
+.rh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.rh h2{flex:1;font-size:23px;line-height:1.35;color:var(--navy)}.bk,.rh .dl{flex:none;display:flex;align-items:center;gap:7px;border:2px solid var(--navy);border-radius:99px;background:#fff;color:var(--navy);font-weight:700;font-size:16px;padding:6px 15px;text-decoration:none;cursor:pointer}.bk{background:var(--navy);color:#fff}.rh svg{width:20px;height:20px}
+.pf{flex:1;width:100%;border:2px solid var(--line);border-radius:12px;background:#fff}.tx{flex:1;overflow:auto;margin:0;background:#fff;border:2px solid var(--line);border-radius:12px;padding:20px 24px;font:18px/1.7 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.big{display:block;text-align:center;text-decoration:none}
 .rows i{font-style:normal;flex:none;display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:700;font-size:17px}
 .on #lock .say{animation:pop .4s both}@keyframes pop{from{opacity:0;transform:translateX(-10px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -78,7 +83,7 @@ label{display:block;font-weight:700;margin-bottom:8px}
  .say{font-size:19px;padding:11px 18px;margin-bottom:22px}
  #lock .say::before{left:auto;right:62px;top:-17px;margin:0;border:11px solid transparent;border-top:0;border-bottom:15px solid var(--navy)}#lock .say.no::before{border-bottom-color:var(--red)}
 }
-@media(max-width:560px){.role{display:none}.in2{padding-top:20px}.hi{gap:16px}.hi .bear{width:74px;height:100px}.bd{padding:15px 16px}.pic{height:158px}.pic strong{font-size:26px}.rows button{padding:12px 14px;gap:12px}.rows i b{display:none}}
+@media(max-width:560px){.role{display:none}.in2{padding-top:20px}.hi{gap:16px}.hi .bear{width:74px;height:100px}.bd{padding:15px 16px}.pic{height:158px}.pic strong{font-size:26px}.rows button{padding:12px 14px;gap:12px}.rows>li>button:not(.dl) i b{display:none}.rows .v{flex-wrap:wrap}.rows .v a{flex:1 0 100%;padding:12px 14px}.rows .v .dl{flex:1;justify-content:center;padding:9px;border-left:0;border-top:2px solid var(--line)}.rows .v .dl+.dl{border-left:2px solid var(--line)}.rows .dl i{width:auto}.rd .in2{padding:12px 14px}.rh{flex-wrap:wrap}.rh h2{font-size:19px;flex:1 0 calc(100% - 90px)}.tx{padding:14px 16px}}
 </style>
 </head>
 <body>
@@ -113,7 +118,17 @@ async function open1(it){
 function tile(it){const a=el('a','tile '+(it.look||''));a.href=it.href||'?f='+it.id;const p=el('div','pic');
   if(it.look==='g'){const c=el('div','cards');['A1','B2','E5'].forEach(x=>c.append(el('span','',x)));p.append(c)}else{const s=el('strong');it.big.split('|').forEach((x,i)=>{if(i)s.append(el('br'));s.append(x)});p.append(s,el('div','bear'))}
   const b=el('div','bd'),d=el('div');d.append(el('h3','',it.title),el('p','',it.desc));b.append(d,el('span','ac','เปิด'));a.append(p,b);return a}
-function row(it){const li=el('li'),b=el('button'),s=el('span'),i=el('i');b.innerHTML=it.name.endsWith('.csv')?IC.sheet:IC.doc;s.append(el('b','',it.title),el('small','',it.desc));i.innerHTML=IC.dl;i.prepend(el('b','','ดาวน์โหลด'));b.append(s,i);b.onclick=()=>save(it,b);li.append(b);return li}
+function row(it){const li=el('li'),s=el('span');s.append(el('b','',it.title),el('small','',it.desc));const ic=it.name.endsWith('.csv')?IC.sheet:IC.doc;
+  const dl=(x,big)=>{const b=el('button','dl'),i=el('i');b.type='button';i.innerHTML=IC.dl;i.prepend(el('b','',big?'ดาวน์โหลด':x.kind));if(!big){b.title='ดาวน์โหลด '+x.kind;b.setAttribute('aria-label','ดาวน์โหลด '+it.title+' '+x.kind)}b.append(i);b.onclick=()=>save(x,b);return b};
+  if(it.view){li.className='v';const a=el('a');a.href='?f='+it.id;a.innerHTML=ic;a.append(s,el('span','ac','เปิดดู'));li.append(a,dl(it),...(it.alt?[dl(it.alt)]:[]))}
+  else{const b=dl(it,1);b.className='';b.insertAdjacentHTML('afterbegin',ic);b.firstChild.after(s);li.append(b)}return li}
+async function read(it){$('list').textContent='';document.querySelector('.hi').hidden=true;document.body.classList.add('rd');
+  const h=el('div','rh'),b=el('a','bk','กลับ');b.href='./';h.append(b,el('h2','',it.title));for(const x of it.alt?[it,it.alt]:[it]){const d=el('button','dl',x.kind);d.type='button';d.title='ดาวน์โหลด '+x.kind;d.setAttribute('aria-label',d.title);d.insertAdjacentHTML('beforeend',IC.dl);d.onclick=()=>save(x,d);h.append(d)}
+  $('list').append(h);const buf=await open1(it);$('st').textContent='';
+  if(it.view==='text'){$('list').append(el('pre','tx',new TextDecoder().decode(buf)));return}
+  const url=URL.createObjectURL(new File([buf],it.name,{type:it.mime}));
+  if(navigator.pdfViewerEnabled&&!matchMedia('(pointer:coarse)').matches){const f=el('iframe','pf');f.title=it.title;f.src=url;$('list').append(f)}
+  else{const a=el('a','go big','เปิดอ่าน '+it.title);a.href=url;a.target='_blank';$('list').append(a)}}
 function show(m){$('lock').hidden=true;$('box').hidden=false;$('who').textContent=m.role;$('hi').textContent=m.hello;$('st').textContent='';const l=$('list');l.textContent='';
   const t=el('div','tiles');m.tiles.forEach(x=>t.append(tile(x)));l.append(t);
   for(const g of m.groups){const s=el('section','grp'),u=el('ul','rows');s.append(el('h2','',g.title),u);g.items.forEach(x=>u.append(row(x)));l.append(s)}}
@@ -129,9 +144,10 @@ $('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('go').textC
   $('pw').value='';talk(HELLO);S.set(m);route();scrollTo(0,0)};
 $('out').onclick=()=>{S.del();$('box').hidden=true;$('lock').hidden=false;$('list').textContent='';history.replaceState(null,'',location.pathname);$('pw').focus()};
 async function route(){const m=S.get(),f=new URLSearchParams(location.search).get('f');if(!m||!m.tiles){if(f==='lab')talk('ใส่รหัสก่อนนะครับ แล้วจะพาไปที่แบบฝึกหัดทันที');return}
-  const it=f&&m.tiles.find(x=>x.id===f&&x.file);
+  const it=f&&[...m.tiles,...m.groups.flatMap(g=>g.items)].find(x=>x.id===f&&x.file&&(x.view||m.tiles.includes(x)));
   show(m);if(!it)return;$('st').textContent='กำลังเปิด '+it.title;
-  try{const h=new TextDecoder().decode(await open1(it)).replace(/href="https:\/\/wirunw\.github\.io\/ai-basic-class\/(lab\.html[^"]*)" target="_blank" rel="noopener"/g,'href="$1" target="_blank" rel="opener"');
+  try{if(it.view){await read(it);return}
+    const h=new TextDecoder().decode(await open1(it)).replace(/href="https:\/\/wirunw\.github\.io\/ai-basic-class\/(lab\.html[^"]*)" target="_blank" rel="noopener"/g,'href="$1" target="_blank" rel="opener"');
     document.open();document.write(h);document.close();
     if(it.id==='lab'&&/^#[a-z]+\d*$/.test(location.hash)){let n=0;const t=setInterval(()=>{const e=document.getElementById(location.hash.slice(1));if(e||++n>100){clearInterval(t);if(e)document.fonts.ready.then(()=>e.scrollIntoView())}},100)}}
   catch(x){$('st').textContent='เปิดไฟล์ไม่สำเร็จ ลองตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่'}}
